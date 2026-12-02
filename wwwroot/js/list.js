@@ -5,7 +5,11 @@
 
 const API = "/api/games";                                        // ✏️ 1. your API, from week 13
 const RELATED = "reviews";                                       // ✏️ 2. the list inside one record's JSON
-const describe = (row) => `${row.reviewerName} · ${row.comment}`;// ✏️ 3. how one related row reads
+const describe = (row) => ({
+    reviewer: row.reviewerName,
+    rating: `${row.rating.toFixed(1)} / 10`,
+    comment: row.comment,
+});                                                             // ✏️ 3. how one related row reads
 const nameOf = (record) => record.title;                         // ✏️ 4. the field that holds a record's name
 
 // GET one record, then list its related rows inside its element.
@@ -23,10 +27,29 @@ const showRelated = async (record) => {
     const data = await response.json();
     const rows = data[RELATED];
     related.dataset.loaded = "true";
-    related.textContent = rows.length === 0 ? "Nothing here yet." : "";
+    related.textContent = "";
+    if (rows.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty-reviews";
+        empty.textContent = "No reviews have been logged for this entry.";
+        related.append(empty);
+        return;
+    }
+
     for (const row of rows) {
+        const review = describe(row);
         const item = document.createElement("li");
-        item.textContent = describe(row);
+        item.className = "review-card";
+        const heading = document.createElement("div");
+        const reviewer = document.createElement("strong");
+        reviewer.textContent = review.reviewer;
+        const rating = document.createElement("span");
+        rating.className = "review-rating";
+        rating.textContent = review.rating;
+        heading.append(reviewer, rating);
+        const comment = document.createElement("p");
+        comment.textContent = review.comment;
+        item.append(heading, comment);
         related.append(item);
     }
 };
@@ -34,7 +57,7 @@ const showRelated = async (record) => {
 // DELETE one record. A 204 has no body, so read it back instead: once its
 // address answers 404, take its element off the page.
 const removeRecord = async (record) => {
-    if (!confirm("Remove this one, and everything that belongs to it?")) {
+    if (!confirm("Remove this registered game, and everything that belongs to it?")) {
         return;
     }
 

@@ -18,6 +18,16 @@ delete games. Public visitors can browse games and submit reviews. On Azure,
 set `Admin__Email` to the email address of the account that should receive the
 role.
 
+## API endpoints
+
+Paths are relative to the application's base URL.
+
+- `GET /api/games` — list games and reviews
+- `GET /api/games/{id}` — get one game and its reviews
+- `POST /api/games` — create a game (`RegistryAdmin`)
+- `DELETE /api/games/{id}` — delete a game and its reviews (`RegistryAdmin`)
+- `GET /api/games/count` — get the number of games
+
 ## The three things I improved
 
 1. Website now has improved, unique styling. Every page follows a consistent Pokedex-inspired theme. Styling also adapted to work well across multiple devices and screen sizes. 

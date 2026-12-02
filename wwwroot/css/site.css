@@ -532,6 +532,22 @@ a {
   -webkit-box-orient: vertical;
 }
 
+.game-card .review-list {
+  min-width: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-card .review-list[hidden] {
+  display: none;
+}
+
+.game-card .empty-reviews {
+  min-height: 64px;
+  margin-bottom: 0;
+  padding: 10px;
+}
+
 .game-card-footer {
   justify-content: space-between;
   padding-top: 14px;

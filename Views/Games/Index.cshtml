@@ -92,13 +92,17 @@
                 </div>
             </dl>
             <p class="game-description">@game.Description</p>
-            <ul class="related list-unstyled small" hidden></ul>
+            <ul class="related review-list list-unstyled" hidden></ul>
             <div class="game-card-footer">
                 <div>
                     <span class="fact-label">Developer</span>
                     <strong>@game.Developer</strong>
                 </div>
                 <div class="game-card-actions">
+                    @if (User.IsInRole("RegistryAdmin"))
+                    {
+                        <button type="button" class="btn btn-link text-danger remove">Remove Game</button>
+                    }
                     <button type="button" class="detail-button show-related">Show reviews</button>
                     <a asp-action="Details" asp-route-id="@game.Id" class="detail-button" aria-label="View details for @game.Title">
                         Details <span aria-hidden="true">&rarr;</span>
