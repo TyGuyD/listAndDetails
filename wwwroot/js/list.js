@@ -16,11 +16,13 @@ const showRelated = async (record) => {
     const response = await fetch(`${API}/${record.dataset.id}`);
     if (response.status !== 200) {
         related.textContent = "That one isn't here any more.";
+        related.dataset.loaded = "true";
         return;
     }
 
     const data = await response.json();
     const rows = data[RELATED];
+    related.dataset.loaded = "true";
     related.textContent = rows.length === 0 ? "Nothing here yet." : "";
     for (const row of rows) {
         const item = document.createElement("li");
@@ -55,7 +57,19 @@ document.addEventListener("click", (event) => {
         return;
     }
     if (event.target.matches(".show-related")) {
-        showRelated(record);
+        const button = event.target;
+        const related = record.querySelector(".related");
+
+        if (related.hidden) {
+            related.hidden = false;
+            button.textContent = "Hide reviews";
+            if (related.dataset.loaded !== "true") {
+                showRelated(record);
+            }
+        } else {
+            related.hidden = true;
+            button.textContent = "Show reviews";
+        }
     }
     if (event.target.matches(".remove")) {
         removeRecord(record);
