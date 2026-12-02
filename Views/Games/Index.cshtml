@@ -16,6 +16,99 @@
     }
 </div>
 
+<div class="game-grid">
+    @if (User.IsInRole("RegistryAdmin"))
+    {
+        <article class="game-card quick-add-card">
+            <div class="game-card-top">
+                <span>New registry entry</span>
+                <span class="game-card-status">Ready to add</span>
+            </div>
+            <form id="quick-add">
+                <h2><input name="title" class="form-control" placeholder="Game title" aria-label="Title" /></h2>
+                <dl class="game-facts">
+                    <div>
+                        <dt>Region</dt>
+                        <dd><input name="region" class="form-control" placeholder="Region" aria-label="Region" /></dd>
+                    </div>
+                    <div>
+                        <dt>Generation</dt>
+                        <dd><input name="generation" class="form-control" placeholder="Generation" aria-label="Generation" /></dd>
+                    </div>
+                    <div>
+                        <dt>Platform</dt>
+                        <dd><input name="platform" class="form-control" placeholder="Platform" aria-label="Platform" /></dd>
+                    </div>
+                    <div>
+                        <dt>Released</dt>
+                        <dd><input name="releaseDate" type="date" class="form-control" aria-label="Release date" /></dd>
+                    </div>
+                </dl>
+                <div class="mb-3">
+                    <label class="fact-label" for="quick-add-description">Description</label>
+                    <textarea id="quick-add-description" name="description" class="form-control" placeholder="Description" rows="2"></textarea>
+                </div>
+                <div class="game-card-footer">
+                    <div>
+                        <label class="fact-label" for="quick-add-developer">Developer</label>
+                        <input id="quick-add-developer" name="developer" class="form-control" placeholder="Developer" />
+                    </div>
+                    <div>
+                        <label class="fact-label" for="quick-add-director">Director</label>
+                        <input id="quick-add-director" name="director" class="form-control" placeholder="Director" />
+                    </div>
+                    <button type="submit" class="dex-button dex-button-primary">Add game</button>
+                </div>
+            </form>
+            <ul id="quick-add-errors" class="text-danger small"></ul>
+            <ul id="added" class="small mb-4"></ul>
+        </article>
+    }
+
+    @foreach (var game in Model)
+    {
+        <article class="game-card h-100" data-id="@game.Id">
+            <div class="game-card-top">
+                <span>No. @game.Id.ToString("D3")</span>
+                <span class="game-card-status">Registered</span>
+            </div>
+            <h2>@game.Title</h2>
+            <dl class="game-facts">
+                <div>
+                    <dt>Region</dt>
+                    <dd>@game.Region</dd>
+                </div>
+                <div>
+                    <dt>Generation</dt>
+                    <dd>@game.Generation</dd>
+                </div>
+                <div>
+                    <dt>Platform</dt>
+                    <dd>@game.Platform</dd>
+                </div>
+                <div>
+                    <dt>Released</dt>
+                    <dd>@game.ReleaseDate.ToString("MMM d, yyyy")</dd>
+                </div>
+            </dl>
+            <p class="game-description">@game.Description</p>
+            <ul class="related list-unstyled small" hidden></ul>
+            <div class="game-card-footer">
+                <div>
+                    <span class="fact-label">Developer</span>
+                    <strong>@game.Developer</strong>
+                </div>
+                <div class="game-card-actions">
+                    <button type="button" class="detail-button show-related">Show reviews</button>
+                    <a asp-action="Details" asp-route-id="@game.Id" class="detail-button" aria-label="View details for @game.Title">
+                        Details <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </article>
+    }
+</div>
+
 @if (!Model.Any())
 {
     <section class="empty-dex">
@@ -27,51 +120,6 @@
             <a asp-action="Create" class="dex-button dex-button-primary">Create the first entry</a>
         }
     </section>
-}
-else
-{
-    <div class="game-grid">
-        @foreach (var game in Model)
-        {
-            <article class="game-card h-100" data-id="@game.Id">
-                <div class="game-card-top">
-                    <span>No. @game.Id.ToString("D3")</span>
-                    <span class="game-card-status">Registered</span>
-                </div>
-                <h2>@game.Title</h2>
-                <dl class="game-facts">
-                    <div>
-                        <dt>Region</dt>
-                        <dd>@game.Region</dd>
-                    </div>
-                    <div>
-                        <dt>Generation</dt>
-                        <dd>@game.Generation</dd>
-                    </div>
-                    <div>
-                        <dt>Platform</dt>
-                        <dd>@game.Platform</dd>
-                    </div>
-                    <div>
-                        <dt>Released</dt>
-                        <dd>@game.ReleaseDate.ToString("MMM d, yyyy")</dd>
-                    </div>
-                </dl>
-                <p class="game-description">@game.Description</p>
-                <button type="button" class="btn btn-link px-0 show-related">Show reviews</button>
-                <ul class="related list-unstyled small" hidden></ul>
-                <div class="game-card-footer">
-                    <div>
-                        <span class="fact-label">Developer</span>
-                        <strong>@game.Developer</strong>
-                    </div>
-                    <a asp-action="Details" asp-route-id="@game.Id" class="detail-button" aria-label="View details for @game.Title">
-                        Details <span aria-hidden="true">&rarr;</span>
-                    </a>
-                </div>
-            </article>
-        }
-    </div>
 }
 
 <script src="https://jgrissom.github.io/dotnet-web-dev/week-14/homework-checks.js"></script>
