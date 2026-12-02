@@ -33,7 +33,7 @@ else
     <div class="game-grid">
         @foreach (var game in Model)
         {
-            <article class="game-card">
+            <article class="game-card" data-id="@game.Id">
                 <div class="game-card-top">
                     <span>No. @game.Id.ToString("D3")</span>
                     <span class="game-card-status">Registered</span>
@@ -72,4 +72,8 @@ else
     </div>
 }
 
-<script src="https://jgrissom.github.io/dotnet-web-dev/week-04/homework-checks.js"></script>
+<script src="https://jgrissom.github.io/dotnet-web-dev/week-14/homework-checks.js"></script>
+
+@section Scripts {
+    <script src="~/js/list.js"></script>
+}
